@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Follow Me Card</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="s" width="1080" height="1920"></canvas>
+<script>
+// Vertical "follow me" end card for every Short: Kal + channel icons (YouTube, TikTok, Twitch, Kick) + handle.
+(async () => {
+  const c = document.getElementById('s').getContext('2d'), W = 1080, H = 1920, TAU = Math.PI * 2;
+  const GOLD = ['#FFE7A3', '#E9B949', '#A8761C'], INK = '#07060C', HANDLE = '@THEE_KAL_EL';
+  const D = (s) => `900 ${s}px "Inter Tight", sans-serif`, SER = (s) => `italic 400 ${s}px "Instrument Serif", serif`, M = (w, s) => `${w} ${s}px "JetBrains Mono", monospace`;
+  await Promise.all([document.fonts.load(D(100)), document.fonts.load(SER(80)), document.fonts.load(M(800, 30))]);
+  const img = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+  const [me, tt, tw, kk] = await Promise.all(['kal_cut.png', 'tiktok_note.png', 'twitch_glitch.png', 'kick_k.png'].map(img));
+  let seed = 11; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+  const gold = (y0, y1) => { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, GOLD[0]); g.addColorStop(0.5, GOLD[1]); g.addColorStop(1, GOLD[2]); return g; };
+  const word = (s, x, y, size, fill, font = D, rot = -0.03) => { c.save(); c.translate(x, y); c.rotate(rot); c.font = font(size); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    c.save(); c.shadowColor = 'rgba(0,0,0,0.85)'; c.shadowBlur = 26; c.shadowOffsetY = 10; c.lineWidth = size * 0.2; c.strokeStyle = INK; c.strokeText(s, 0, 0); c.restore();
+    c.lineWidth = size * 0.2; c.strokeStyle = INK; c.strokeText(s, 0, 0); c.fillStyle = typeof fill === 'string' ? fill : gold(-size / 2, size / 2); c.fillText(s, 0, 0); c.restore(); };
+
+  // ---- background: deep violet with a spotlight, light rays and sparks
+  const bg = c.createRadialGradient(540, 900, 60, 540, 900, 1300); bg.addColorStop(0, '#3B1D72'); bg.addColorStop(0.5, '#160B2E'); bg.addColorStop(1, '#05030B'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  c.save(); c.globalCompositeOperation = 'lighter'; c.translate(540, 1000);
+  for (let i = 0; i < 18; i++) { c.rotate(TAU / 18); const g = c.createLinearGradient(0, 0, 0, -1400); g.addColorStop(0, 'rgba(160,110,255,0.14)'); g.addColorStop(1, 'rgba(160,110,255,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(-70, -1400); c.lineTo(70, -1400); c.fill(); }
+  c.restore();
+  for (let i = 0; i < 70; i++) { const x = rnd() * W, y = rnd() * H, r = 1 + rnd() * 3; c.fillStyle = ['#FFE7A3', '#C9A8FF', '#FFFFFF'][i % 3]; c.globalAlpha = 0.3 + rnd() * 0.6; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+  c.globalAlpha = 1;
+
+  // ---- headline
+  word('FOLLOW', W / 2, 250, 250, '#FFFFFF');
+  word('for more!', W / 2, 445, 130, null, SER, -0.03);
+
+  // ---- Kal with white sticker outline + glow
+  const ph = 1080, pw = ph * me.width / me.height, px = (W - pw) / 2, py = 520;
+  const off = document.createElement('canvas'); off.width = W; off.height = H; const o = off.getContext('2d');
+  for (let a = 0; a < 28; a++) o.drawImage(me, px + Math.cos(a / 28 * TAU) * 12, py + Math.sin(a / 28 * TAU) * 12, pw, ph);
+  o.globalCompositeOperation = 'source-in'; o.fillStyle = '#fff'; o.fillRect(0, 0, W, H);
+  c.save(); c.shadowColor = 'rgba(170,120,255,0.85)'; c.shadowBlur = 70; c.drawImage(off, 0, 0); c.restore(); c.drawImage(me, px, py, pw, ph);
+
+  // ---- bottom glass panel
+  const PY = 1330; const pg = c.createLinearGradient(0, PY, 0, H); pg.addColorStop(0, 'rgba(10,6,22,0)'); pg.addColorStop(0.18, 'rgba(10,6,22,0.92)'); pg.addColorStop(1, 'rgba(5,3,11,1)'); c.fillStyle = pg; c.fillRect(0, PY, W, H - PY);
+
+  // ---- channel icons
+  const S = 176, gap = 52, x0 = (W - (S * 4 + gap * 3)) / 2, IY = 1455;
+  const tile = (i, bgc, draw, label) => { const x = x0 + i * (S + gap); c.save(); c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 30; c.shadowOffsetY = 12; rr(x, IY, S, S, 42); c.fillStyle = bgc; c.fill(); c.restore();
+    c.save(); rr(x, IY, S, S, 42); c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,0.85)'; c.stroke(); c.restore();
+    c.save(); c.translate(x + S / 2, IY + S / 2); draw(); c.restore();
+    c.font = M(800, 26); c.fillStyle = '#FFFFFF'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, x + S / 2, IY + S + 38); };
+  const fit = (im, box) => { const k = box / Math.max(im.width, im.height); c.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); };
+  tile(0, '#FF0000', () => { rr(-62, -44, 124, 88, 26); c.fillStyle = '#fff'; c.fill(); c.beginPath(); c.moveTo(-16, -24); c.lineTo(28, 0); c.lineTo(-16, 24); c.closePath(); c.fillStyle = '#FF0000'; c.fill(); }, 'YouTube');
+  tile(1, '#000000', () => fit(tt, 112), 'TikTok');
+  tile(2, '#9146FF', () => fit(tw, 104), 'Twitch');
+  tile(3, '#0B0E0F', () => fit(kk, 96), 'Kick');
+
+  // ---- handle pill with a + follow badge
+  const HY = 1800; c.font = D(64); const tw2 = c.measureText(HANDLE).width, pwid = tw2 + 190, hx = (W - pwid) / 2;
+  c.save(); c.shadowColor = 'rgba(233,185,73,0.55)'; c.shadowBlur = 40; rr(hx, HY - 56, pwid, 112, 56); c.fillStyle = INK; c.fill(); c.restore();
+  rr(hx, HY - 56, pwid, 112, 56); c.lineWidth = 5; c.strokeStyle = gold(HY - 56, HY + 56); c.stroke();
+  c.beginPath(); c.arc(hx + 62, HY, 38, 0, TAU); c.fillStyle = gold(HY - 38, HY + 38); c.fill();
+  c.fillStyle = INK; c.fillRect(hx + 62 - 20, HY - 6, 40, 12); c.fillRect(hx + 62 - 6, HY - 20, 12, 40);
+  c.font = D(64); c.fillStyle = '#FFFFFF'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(HANDLE, hx + 122, HY + 2);
+  document.body.dataset.ready = '1';
+})();
+</script></body></html>
