@@ -71,14 +71,14 @@
   // ---- handle pill
   const HY = 1800; c.font = D(64); const tw2 = c.measureText(HANDLE).width, pwid = tw2 + 110, hx = (W - pwid) / 2;
   // big warm halo behind the pill
-  c.save(); c.globalCompositeOperation = 'lighter'; c.translate(W / 2, HY); c.scale(1, 0.32); const hg = c.createRadialGradient(0, 0, 30, 0, 0, pwid * 0.8); hg.addColorStop(0, 'rgba(255,200,90,0.6)'); hg.addColorStop(0.45, 'rgba(255,160,60,0.2)'); hg.addColorStop(1, 'rgba(255,160,60,0)'); c.fillStyle = hg; c.beginPath(); c.arc(0, 0, pwid * 0.8, 0, TAU); c.fill(); c.restore();
+  c.save(); c.globalCompositeOperation = 'lighter'; c.translate(W / 2, HY); c.scale(1, 0.32); const hg = c.createRadialGradient(0, 0, 30, 0, 0, pwid * 0.8); hg.addColorStop(0, 'rgba(255,120,30,0.65)'); hg.addColorStop(0.45, 'rgba(255,90,20,0.22)'); hg.addColorStop(1, 'rgba(255,90,20,0)'); c.fillStyle = hg; c.beginPath(); c.arc(0, 0, pwid * 0.8, 0, TAU); c.fill(); c.restore();
   // stacked glows on the pill itself
-  for (const [blur, col] of [[90, 'rgba(255,200,90,0.9)'], [50, 'rgba(255,215,120,1)'], [22, 'rgba(255,235,170,1)']]) { c.save(); c.shadowColor = col; c.shadowBlur = blur; rr(hx, HY - 56, pwid, 112, 56); c.fillStyle = INK; c.fill(); c.restore(); }
+  for (const [blur, col] of [[90, 'rgba(255,110,20,0.95)'], [50, 'rgba(255,140,40,1)'], [22, 'rgba(255,180,90,1)']]) { c.save(); c.shadowColor = col; c.shadowBlur = blur; rr(hx, HY - 56, pwid, 112, 56); const og = c.createLinearGradient(0, HY - 56, 0, HY + 56); og.addColorStop(0, '#FF9A3C'); og.addColorStop(0.5, '#FF6A12'); og.addColorStop(1, '#C2410A'); c.fillStyle = og; c.fill(); c.restore(); }
   // bright neon rim: wide soft stroke + crisp gold stroke + white inner highlight
-  c.save(); c.shadowColor = '#FFD36B'; c.shadowBlur = 30; rr(hx, HY - 56, pwid, 112, 56); c.lineWidth = 9; c.strokeStyle = gold(HY - 56, HY + 56); c.stroke(); c.restore();
-  rr(hx + 5, HY - 51, pwid - 10, 102, 51); c.lineWidth = 2; c.strokeStyle = 'rgba(255,248,220,0.9)'; c.stroke();
+  c.save(); c.shadowColor = '#FF8A2A'; c.shadowBlur = 30; rr(hx, HY - 56, pwid, 112, 56); c.lineWidth = 7; c.strokeStyle = '#FFC48A'; c.stroke(); c.restore();
+  rr(hx + 5, HY - 51, pwid - 10, 102, 51); c.lineWidth = 2; c.strokeStyle = 'rgba(255,240,220,0.7)'; c.stroke();
   c.save(); c.shadowColor = 'rgba(255,215,120,0.9)'; c.shadowBlur = 24;
-  c.font = D(64); c.fillStyle = '#FFFFFF'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(HANDLE, W / 2, HY + 2); c.restore();
+  c.font = D(64); c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = 'rgba(80,20,0,0.8)'; c.shadowBlur = 10; c.lineJoin = 'round'; c.lineWidth = 10; c.strokeStyle = '#4A1300'; c.strokeText(HANDLE, W / 2, HY + 2); c.fillStyle = '#FFFFFF'; c.fillText(HANDLE, W / 2, HY + 2); c.restore();
   document.body.dataset.ready = '1';
 })();
 </script></body></html>
