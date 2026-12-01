@@ -20,42 +20,41 @@
     c.lineWidth = size * 0.2; c.strokeStyle = INK; c.strokeText(s, 0, 0); c.fillStyle = typeof fill === 'string' ? fill : gold(-size / 2, size / 2); c.fillText(s, 0, 0); c.restore(); };
 
   // ---- background: deep violet with a spotlight, light rays and sparks
-  const bg = c.createRadialGradient(540, 900, 60, 540, 900, 1300); bg.addColorStop(0, '#3B1D72'); bg.addColorStop(0.5, '#160B2E'); bg.addColorStop(1, '#05030B'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  const bg = c.createRadialGradient(540, 900, 60, 540, 900, 1300); bg.addColorStop(0, '#1C2C46'); bg.addColorStop(0.5, '#0A111E'); bg.addColorStop(1, '#020407'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
   c.save(); c.globalCompositeOperation = 'lighter'; c.translate(540, 1000);
-  for (let i = 0; i < 18; i++) { c.rotate(TAU / 18); const g = c.createLinearGradient(0, 0, 0, -1400); g.addColorStop(0, 'rgba(160,110,255,0.14)'); g.addColorStop(1, 'rgba(160,110,255,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(-70, -1400); c.lineTo(70, -1400); c.fill(); }
+  for (let i = 0; i < 18; i++) { c.rotate(TAU / 18); const g = c.createLinearGradient(0, 0, 0, -1400); g.addColorStop(0, 'rgba(110,170,255,0.11)'); g.addColorStop(1, 'rgba(110,170,255,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(-70, -1400); c.lineTo(70, -1400); c.fill(); }
   c.restore();
-  for (let i = 0; i < 70; i++) { const x = rnd() * W, y = rnd() * H, r = 1 + rnd() * 3; c.fillStyle = ['#FFE7A3', '#C9A8FF', '#FFFFFF'][i % 3]; c.globalAlpha = 0.3 + rnd() * 0.6; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+  for (let i = 0; i < 70; i++) { const x = rnd() * W, y = rnd() * H, r = 1 + rnd() * 3; c.fillStyle = ['#FFE7A3', '#9FC4FF', '#FFFFFF'][i % 3]; c.globalAlpha = 0.3 + rnd() * 0.6; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
   c.globalAlpha = 1;
 
   // ---- synthwave grid floor
   const HZ = 1250; c.save(); c.beginPath(); c.rect(0, HZ, W, H - HZ); c.clip();
-  const fg = c.createLinearGradient(0, HZ, 0, H); fg.addColorStop(0, '#2A0E4A'); fg.addColorStop(1, '#0A0418'); c.fillStyle = fg; c.fillRect(0, HZ, W, H - HZ);
-  c.strokeStyle = 'rgba(255,70,200,0.55)'; c.lineWidth = 2.5; c.shadowColor = '#FF46C8'; c.shadowBlur = 12;
+  const fg = c.createLinearGradient(0, HZ, 0, H); fg.addColorStop(0, '#0E1E36'); fg.addColorStop(1, '#03060C'); c.fillStyle = fg; c.fillRect(0, HZ, W, H - HZ);
+  c.strokeStyle = 'rgba(70,170,255,0.55)'; c.lineWidth = 2.5; c.shadowColor = '#3AA8FF'; c.shadowBlur = 12;
   for (let i = -14; i <= 14; i++) { c.beginPath(); c.moveTo(W / 2 + i * 18, HZ); c.lineTo(W / 2 + i * 190, H); c.stroke(); }
   for (let k = 0; k < 14; k++) { const t = Math.pow(k / 13, 2.1), y = HZ + 6 + t * (H - HZ); c.globalAlpha = 0.25 + 0.75 * (k / 13); c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
   c.restore();
-  c.save(); c.globalCompositeOperation = 'lighter'; const hzg = c.createLinearGradient(0, HZ - 60, 0, HZ + 60); hzg.addColorStop(0, 'rgba(255,90,210,0)'); hzg.addColorStop(0.5, 'rgba(255,120,220,0.75)'); hzg.addColorStop(1, 'rgba(255,90,210,0)'); c.fillStyle = hzg; c.fillRect(0, HZ - 60, W, 120); c.restore();
+  c.save(); c.globalCompositeOperation = 'lighter'; const hzg = c.createLinearGradient(0, HZ - 60, 0, HZ + 60); hzg.addColorStop(0, 'rgba(255,120,40,0)'); hzg.addColorStop(0.5, 'rgba(255,130,50,0.7)'); hzg.addColorStop(1, 'rgba(255,120,40,0)'); c.fillStyle = hzg; c.fillRect(0, HZ - 60, W, 120); c.restore();
   // 4-point sparkle flares
   const flare = (x, y, r, col) => { c.save(); c.globalCompositeOperation = 'lighter'; c.translate(x, y); c.fillStyle = col; c.shadowColor = col; c.shadowBlur = 25; c.beginPath(); c.moveTo(0, -r); c.quadraticCurveTo(0, 0, r, 0); c.quadraticCurveTo(0, 0, 0, r); c.quadraticCurveTo(0, 0, -r, 0); c.quadraticCurveTo(0, 0, 0, -r); c.fill(); c.restore(); };
 
   // ---- headline
-  for (const [dx, col] of [[-12, 'rgba(0,240,255,0.9)'], [12, 'rgba(255,40,180,0.9)']]) { c.save(); c.translate(W / 2 + dx, 250); c.rotate(-0.03); c.font = D(250); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.shadowColor = col; c.shadowBlur = 30; c.fillText('FOLLOW', 0, 0); c.restore(); }
+  for (const [dx, col] of [[-12, 'rgba(60,170,255,0.9)'], [12, 'rgba(255,90,20,0.9)']]) { c.save(); c.translate(W / 2 + dx, 250); c.rotate(-0.03); c.font = D(250); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.shadowColor = col; c.shadowBlur = 30; c.fillText('FOLLOW', 0, 0); c.restore(); }
   word('FOLLOW', W / 2, 250, 250, '#FFFFFF');
   // chromatic fringe: coloured copies over the outline, white face on top
-  for (const [dx, dy, col] of [[-9, -4, '#00F0FF'], [9, 4, '#FF2FB4']]) { c.save(); c.translate(W / 2 + dx, 250 + dy); c.rotate(-0.03); c.font = D(250); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText('FOLLOW', 0, 0); c.restore(); }
+  for (const [dx, dy, col] of [[-9, -4, '#3AA8FF'], [9, 4, '#FF5A14']]) { c.save(); c.translate(W / 2 + dx, 250 + dy); c.rotate(-0.03); c.font = D(250); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText('FOLLOW', 0, 0); c.restore(); }
   c.save(); c.translate(W / 2, 250); c.rotate(-0.03); c.font = D(250); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#FFFFFF'; c.fillText('FOLLOW', 0, 0); c.restore();
-  flare(985, 135, 46, '#FFFFFF'); flare(92, 345, 30, '#9FF6FF'); flare(820, 470, 26, '#FFE7A3');
-  word('for more!', W / 2, 445, 130, null, SER, -0.03);
+  word('FOR MORE!', W / 2, 440, 118, null, D, -0.03);
 
   // ---- Kal with white sticker outline + glow
   const ph = 1080, pw = ph * me.width / me.height, px = (W - pw) / 2, py = 520;
   const off = document.createElement('canvas'); off.width = W; off.height = H; const o = off.getContext('2d');
   for (let a = 0; a < 28; a++) o.drawImage(me, px + Math.cos(a / 28 * TAU) * 12, py + Math.sin(a / 28 * TAU) * 12, pw, ph);
-  o.globalCompositeOperation = 'source-in'; const rim = o.createLinearGradient(px, 0, px + pw, 0); rim.addColorStop(0, '#FF3FD0'); rim.addColorStop(0.5, '#FFFFFF'); rim.addColorStop(1, '#2EF2FF'); o.fillStyle = rim; o.fillRect(0, 0, W, H);
-  c.save(); c.shadowColor = 'rgba(190,110,255,1)'; c.shadowBlur = 90; c.drawImage(off, 0, 0); c.shadowBlur = 40; c.drawImage(off, 0, 0); c.restore(); c.drawImage(me, px, py, pw, ph);
+  o.globalCompositeOperation = 'source-in'; const rim = o.createLinearGradient(px, 0, px + pw, 0); rim.addColorStop(0, '#FF6A1A'); rim.addColorStop(0.5, '#FFFFFF'); rim.addColorStop(1, '#3AA8FF'); o.fillStyle = rim; o.fillRect(0, 0, W, H);
+  c.save(); c.shadowColor = 'rgba(70,150,255,0.85)'; c.shadowBlur = 90; c.drawImage(off, 0, 0); c.shadowBlur = 40; c.drawImage(off, 0, 0); c.restore(); c.drawImage(me, px, py, pw, ph);
 
   // ---- bottom glass panel
-  const PY = 1330; const pg = c.createLinearGradient(0, PY, 0, H); pg.addColorStop(0, 'rgba(10,6,22,0)'); pg.addColorStop(0.3, 'rgba(10,6,22,0.55)'); pg.addColorStop(0.6, 'rgba(10,6,22,0.85)'); pg.addColorStop(1, 'rgba(5,3,11,1)'); c.fillStyle = pg; c.fillRect(0, PY, W, H - PY);
+  const PY = 1330; const pg = c.createLinearGradient(0, PY, 0, H); pg.addColorStop(0, 'rgba(3,6,11,0)'); pg.addColorStop(0.3, 'rgba(3,6,11,0.55)'); pg.addColorStop(0.6, 'rgba(3,6,11,0.85)'); pg.addColorStop(1, 'rgba(2,3,6,1)'); c.fillStyle = pg; c.fillRect(0, PY, W, H - PY);
 
   // ---- channel icons
   const S = 176, gap = 52, x0 = (W - (S * 4 + gap * 3)) / 2, IY = 1455;
