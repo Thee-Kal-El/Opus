@@ -53,13 +53,11 @@
   tile(2, '#9146FF', () => fit(tw, 104), 'Twitch');
   tile(3, '#0B0E0F', () => fit(kk, 96), 'Kick');
 
-  // ---- handle pill with a + follow badge
-  const HY = 1800; c.font = D(64); const tw2 = c.measureText(HANDLE).width, pwid = tw2 + 190, hx = (W - pwid) / 2;
+  // ---- handle pill
+  const HY = 1800; c.font = D(64); const tw2 = c.measureText(HANDLE).width, pwid = tw2 + 110, hx = (W - pwid) / 2;
   c.save(); c.shadowColor = 'rgba(233,185,73,0.55)'; c.shadowBlur = 40; rr(hx, HY - 56, pwid, 112, 56); c.fillStyle = INK; c.fill(); c.restore();
   rr(hx, HY - 56, pwid, 112, 56); c.lineWidth = 5; c.strokeStyle = gold(HY - 56, HY + 56); c.stroke();
-  c.beginPath(); c.arc(hx + 62, HY, 38, 0, TAU); c.fillStyle = gold(HY - 38, HY + 38); c.fill();
-  c.fillStyle = INK; c.fillRect(hx + 62 - 20, HY - 6, 40, 12); c.fillRect(hx + 62 - 6, HY - 20, 12, 40);
-  c.font = D(64); c.fillStyle = '#FFFFFF'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(HANDLE, hx + 122, HY + 2);
+  c.font = D(64); c.fillStyle = '#FFFFFF'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(HANDLE, W / 2, HY + 2);
   document.body.dataset.ready = '1';
 })();
 </script></body></html>
