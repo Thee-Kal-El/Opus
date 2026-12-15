@@ -17,7 +17,8 @@
   const G = (w, s) => `${w} ${s}px Geist, "Inter Tight", sans-serif`, MONO = (w, s) => `${w} ${s}px "JetBrains Mono", monospace`;
   const hash = (a, b = 0) => { let n = Math.imul(a | 0, 73856093) ^ Math.imul(b | 0, 19349663); n = Math.imul(n ^ (n >>> 15), 0x2c1b3c6d); n ^= n >>> 12; return (n >>> 0) / 4294967296; };
   const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
-  const im = new Image(); im.src = 'kal_cutout_x4.png'; await im.decode();
+  const P = (location.search.match(/p=(\w+)/) || [])[1] || 'new'; /* new: chain + 日本 tee webcam photo · old: QR-tee arms-crossed photo */
+  const im = new Image(); im.src = P === 'old' ? 'kal_cutout_x4.png' : 'kal_cutout_new.png'; await im.decode();
   const TTN = new Image(); TTN.src = 'tiktok_note.png'; await TTN.decode(); /* official TikTok note */
   const TWG = new Image(); TWG.src = 'twitch_glitch.png'; await TWG.decode(); /* official Twitch glitch */
   const AVAX = new Image(); AVAX.src = 'avax_mark.png'; await AVAX.decode();
@@ -59,7 +60,7 @@
   nodes.forEach(([x, y]) => { c.save(); c.shadowColor = CYAN; c.shadowBlur = 60; c.fillStyle = INK; rr(x - 70, y - 70, 140, 140, 26); c.fill(); c.lineWidth = 10; c.strokeStyle = CYAN; c.stroke(); c.fillStyle = CYAN; rr(x - 28, y - 28, 56, 56, 8); c.fill(); c.restore(); });
 
   // ---- the creator: sticker cutout with white outline + neon rim ----
-  const ph = 2900, pw = ph * im.width / im.height, px = (W - pw) / 2, py = 420;
+  const ph = P === 'old' ? 2900 : 2520, pw = ph * im.width / im.height, px = (W - pw) / 2, py = P === 'old' ? 420 : 700;
   const st = document.createElement('canvas'); st.width = W; st.height = H; const s = st.getContext('2d');
   for (let i = 0; i < 32; i++) { const a = i * TAU / 32; s.drawImage(im, px + Math.cos(a) * 22, py + Math.sin(a) * 22, pw, ph); }
   s.globalCompositeOperation = 'source-in'; s.fillStyle = '#fff'; s.fillRect(0, 0, W, H); s.globalCompositeOperation = 'source-over';
