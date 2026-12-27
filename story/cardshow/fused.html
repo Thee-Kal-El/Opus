@@ -18,6 +18,14 @@
 
   // ---- scene: the sign photo, warmed slightly, fading to black-red at the bottom (flyer palette)
   { if (SWAP) { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); } const k = SWAP ? W / bg.width : Math.max(W / bg.width, H / bg.height), bw = bg.width * k, bh = bg.height * k; c.drawImage(bg, (W - bw) / 2, SWAP ? 0 : (H - bh) / 2, bw, bh); }
+  if (SWAP) {
+    // hide the flyer's lower text: a red glow backdrop below the "Sports cards" box, fading in at its top edge
+    const R0 = 988, rp = document.createElement('canvas'); rp.width = W; rp.height = H - R0 + 0; const rc = rp.getContext('2d');
+    const lg = rc.createLinearGradient(0, 0, 0, rp.height); lg.addColorStop(0, '#2A0303'); lg.addColorStop(0.45, '#4A0606'); lg.addColorStop(1, '#120101'); rc.fillStyle = lg; rc.fillRect(0, 0, W, rp.height);
+    const gl = rc.createRadialGradient(560, 430, 30, 560, 430, 760); gl.addColorStop(0, 'rgba(235,40,30,0.62)'); gl.addColorStop(0.55, 'rgba(180,15,15,0.3)'); gl.addColorStop(1, 'rgba(120,0,0,0)'); rc.fillStyle = gl; rc.fillRect(0, 0, W, rp.height);
+    rc.globalCompositeOperation = 'destination-in'; const fd = rc.createLinearGradient(0, 0, 0, 14); fd.addColorStop(0, 'rgba(0,0,0,0)'); fd.addColorStop(1, 'rgba(0,0,0,1)'); rc.fillStyle = fd; rc.fillRect(0, 0, W, rp.height);
+    c.drawImage(rp, 0, R0);
+  }
   let g = c.createLinearGradient(0, 0, 0, 380); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 380);
   g = c.createLinearGradient(0, 1050, 0, H); g.addColorStop(0, 'rgba(10,0,0,0)'); g.addColorStop(0.45, 'rgba(40,0,0,0.72)'); g.addColorStop(1, 'rgba(8,0,0,0.96)'); c.fillStyle = g; c.fillRect(0, 1050, W, H - 1050);
   // red speed streaks behind the subjects
