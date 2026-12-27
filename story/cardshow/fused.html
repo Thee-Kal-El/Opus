@@ -12,7 +12,7 @@
   const D = (s) => `900 ${s}px "Inter Tight", sans-serif`;
   await document.fonts.load(D(100));
   const img = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src; });
-  const [bg, fly, me] = await Promise.all([img('bg_market.jpg'), img('flyer_ocdugout.jpg'), img('kal_cut_clean.png')]);
+  const [bg, fly, me] = await Promise.all([img('bg_market.jpg'), img('flyer_ocdugout.jpg'), img('kal_cap_clean.png')]);
 
   // ---- scene: the sign photo, warmed slightly, fading to black-red at the bottom (flyer palette)
   c.drawImage(bg, 0, 0, W, H);
@@ -39,7 +39,7 @@
   word('CARD SHOW', W / 2, 282, 112, '#FFFFFF', INK, 0.24);
 
   // ---- the flyer, pinned and tilted on the right
-  const fw = 400, fh = fw * fly.height / fly.width, fx = 820, fy = 1398, fr = 0.07;
+  const fw = 400, fh = fw * fly.height / fly.width, fx = 262, fy = 1398, fr = -0.07;
   c.save(); c.translate(fx, fy); c.rotate(fr);
   c.shadowColor = 'rgba(255,40,40,0.55)'; c.shadowBlur = 60; c.fillStyle = '#fff'; c.fillRect(-fw / 2 - 12, -fh / 2 - 12, fw + 24, fh + 24);
   c.shadowColor = 'rgba(0,0,0,0.8)'; c.shadowBlur = 30; c.shadowOffsetY = 14; c.fillRect(-fw / 2 - 12, -fh / 2 - 12, fw + 24, fh + 24);
@@ -49,7 +49,7 @@
   c.restore();
 
   // ---- Kal, posing in front of the sign (white rim + red glow)
-  const ph = 1000, pw = ph * me.width / me.height, px = -75, py = H - ph - 40;
+  const ph = 960, pw = ph * me.width / me.height, px = W - pw + 2, py = H - ph - 20;
   const o = document.createElement('canvas'); o.width = pw + 40; o.height = ph + 40; const oc = o.getContext('2d');
   for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; oc.drawImage(me, 20 + Math.cos(a) * 8, 20 + Math.sin(a) * 8, pw, ph); }
   oc.globalCompositeOperation = 'source-in'; oc.fillStyle = '#fff'; oc.fillRect(0, 0, o.width, o.height);
@@ -59,11 +59,6 @@
   oc.globalCompositeOperation = 'destination-out'; oc.fillStyle = fd; oc.fillRect(0, fy0, o.width, o.height - fy0);
   c.save(); c.shadowColor = 'rgba(255,30,30,0.9)'; c.shadowBlur = 50; c.drawImage(o, px - 20, py - 20); c.restore();
   c.drawImage(o, px - 20, py - 20);
-
-  // ---- "I'M VENDING!" burst near Kal's head
-  c.save(); c.translate(800, 1000); c.rotate(-0.06); c.font = D(50); const vw = c.measureText("I'M VENDING!").width + 70;
-  c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 20; c.fillStyle = YEL; c.strokeStyle = INK; c.lineWidth = 8; c.beginPath(); c.roundRect(-vw / 2, -46, vw, 92, 46); c.fill(); c.shadowColor = 'transparent'; c.stroke();
- c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText("I'M VENDING!", 0, 3); c.restore();
 
   // ---- bottom info bar
   const by = 1770; c.save();
