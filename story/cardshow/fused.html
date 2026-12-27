@@ -12,10 +12,12 @@
   const D = (s) => `900 ${s}px "Inter Tight", sans-serif`;
   await document.fonts.load(D(100));
   const img = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src; });
-  const [bg, fly, me] = await Promise.all([img('bg_market.jpg'), img('flyer_ocdugout.jpg'), img('kal_cap_clean.png')]);
+  const SWAP = /v=swap/.test(location.search);
+  const [sign, flyer, me] = await Promise.all([img('bg_market.jpg'), img('flyer_ocdugout.jpg'), img('kal_cap_clean.png')]);
+  const bg = SWAP ? flyer : sign, fly = SWAP ? sign : flyer;
 
   // ---- scene: the sign photo, warmed slightly, fading to black-red at the bottom (flyer palette)
-  c.drawImage(bg, 0, 0, W, H);
+  { if (SWAP) { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); } const k = SWAP ? W / bg.width : Math.max(W / bg.width, H / bg.height), bw = bg.width * k, bh = bg.height * k; c.drawImage(bg, (W - bw) / 2, SWAP ? 0 : (H - bh) / 2, bw, bh); }
   let g = c.createLinearGradient(0, 0, 0, 380); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 380);
   g = c.createLinearGradient(0, 1050, 0, H); g.addColorStop(0, 'rgba(10,0,0,0)'); g.addColorStop(0.45, 'rgba(40,0,0,0.72)'); g.addColorStop(1, 'rgba(8,0,0,0.96)'); c.fillStyle = g; c.fillRect(0, 1050, W, H - 1050);
   // red speed streaks behind the subjects
@@ -28,6 +30,7 @@
     c.shadowColor = 'rgba(0,0,0,0.85)'; c.shadowBlur = 24; c.shadowOffsetY = 8; c.lineWidth = size * sw; c.strokeStyle = stroke; c.strokeText(s, x, y);
     c.shadowColor = 'transparent'; c.fillStyle = fill; c.fillText(s, x, y); c.restore(); };
 
+  if (!SWAP) {
   // ---- headline in the sky, flyer style
   c.save(); c.font = D(34); c.letterSpacing = '4px'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.shadowColor = 'rgba(0,0,0,0.8)'; c.shadowBlur = 10;
   c.fillText('THE OC DUGOUT PRESENTS', W / 2, 62); c.restore();
@@ -37,6 +40,8 @@
     c.shadowColor = 'transparent'; c.lineWidth = 14; c.strokeStyle = '#fff'; c.strokeText('ANAHEIM', W / 2, y);
     const rg = c.createLinearGradient(0, y - s / 2, 0, y + s / 2); rg.addColorStop(0, '#FF4A3A'); rg.addColorStop(0.55, RED); rg.addColorStop(1, '#8E0B0B'); c.fillStyle = rg; c.fillText('ANAHEIM', W / 2, y); c.restore(); }
   word('CARD SHOW', W / 2, 282, 112, '#FFFFFF', INK, 0.24);
+
+  }
 
   // ---- the flyer, pinned and tilted on the right
   const fw = 400, fh = fw * fly.height / fly.width, fx = 262, fy = 1398, fr = -0.07;
