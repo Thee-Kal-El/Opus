@@ -13,7 +13,7 @@
   await document.fonts.load(D(100));
   const img = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src; });
   const SWAP = /v=swap/.test(location.search);
-  const [sign, flyer, me] = await Promise.all([img('bg_market.jpg'), img('flyer_ocdugout.jpg'), img('kal_cap_clean.png')]);
+  const [sign, flyer, me, signCut] = await Promise.all([img('bg_market.jpg'), img('flyer_ocdugout.jpg'), img('kal_cap_clean.png'), img('c_sign.png')]);
   const bg = SWAP ? flyer : sign, fly = SWAP ? sign : flyer;
 
   // ---- scene: the sign photo, warmed slightly, fading to black-red at the bottom (flyer palette)
@@ -43,6 +43,12 @@
 
   }
 
+  if (SWAP) {
+    // ---- the Marketplace sign, cut out of its photo, standing on the left
+    const sw = 560, sh = sw * signCut.height / signCut.width, sx = -10, sy = 1752 - sh;
+    c.save(); c.shadowColor = 'rgba(255,30,30,0.75)'; c.shadowBlur = 55; c.drawImage(signCut, sx, sy, sw, sh); c.restore();
+    c.save(); c.shadowColor = 'rgba(0,0,0,0.85)'; c.shadowBlur = 26; c.shadowOffsetY = 12; c.drawImage(signCut, sx, sy, sw, sh); c.restore();
+  } else {
   // ---- the flyer, pinned and tilted on the right
   const fw = 400, fh = fw * fly.height / fly.width, fx = 262, fy = 1398, fr = -0.07;
   c.save(); c.translate(fx, fy); c.rotate(fr);
@@ -52,6 +58,8 @@
   // tape
   c.fillStyle = 'rgba(255,240,200,0.75)'; c.save(); c.translate(0, -fh / 2 - 8); c.rotate(-0.12); c.fillRect(-70, -18, 140, 36); c.restore();
   c.restore();
+
+  }
 
   // ---- Kal, posing in front of the sign (white rim + red glow)
   const ph = 960, pw = ph * me.width / me.height, px = W - pw + 2, py = H - ph - 20;
